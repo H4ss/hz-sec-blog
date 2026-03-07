@@ -1,0 +1,26 @@
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-accent);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    border-radius: 999px;
+    transition: all var(--transition-fast);
+    text-decoration: none;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+}
+
+.tag:hover {
+    background: rgba(220, 38, 38, 0.25);
+    color: var(--accent-glow);
+    box-shadow: var(--shadow-glow);
+}
+
+.active {
+    background: rgba(220, 38, 38, 0.3);
+    color: var(--accent-glow);
+    border-color: var(--accent-glow);
+}
