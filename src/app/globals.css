@@ -106,13 +106,16 @@ img {
 ::-webkit-scrollbar {
   width: 8px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
 }
+
 ::-webkit-scrollbar-thumb {
   background: var(--border-color);
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-primary);
 }
@@ -262,14 +265,23 @@ img {
   line-height: 1.3;
 }
 
-.markdown-content h1 { font-size: 2rem; }
+.markdown-content h1 {
+  font-size: 2rem;
+}
+
 .markdown-content h2 {
   font-size: 1.5rem;
   padding-bottom: 0.5em;
   border-bottom: 1px solid var(--border-color);
 }
-.markdown-content h3 { font-size: 1.25rem; }
-.markdown-content h4 { font-size: 1.1rem; }
+
+.markdown-content h3 {
+  font-size: 1.25rem;
+}
+
+.markdown-content h4 {
+  font-size: 1.1rem;
+}
 
 .markdown-content p {
   margin-bottom: 1.25em;
@@ -334,9 +346,36 @@ img {
 }
 
 .markdown-content img {
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-lg);
   border: 1px solid var(--border-color);
   margin: 1.5em 0;
+}
+
+/* Figure with caption */
+.md-figure {
+  margin: 2em 0;
+  text-align: center;
+}
+
+.md-figure-img {
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow var(--transition-base);
+}
+
+.md-figure-img:hover {
+  box-shadow: var(--shadow-glow);
+}
+
+.md-figure-caption {
+  margin-top: var(--space-sm);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+  font-style: italic;
 }
 
 .markdown-content table {
@@ -377,22 +416,54 @@ img {
 }
 
 .hljs-keyword,
-.hljs-selector-tag { color: #f87171; }
+.hljs-selector-tag {
+  color: #f87171;
+}
+
 .hljs-string,
-.hljs-attr { color: #86efac; }
+.hljs-attr {
+  color: #86efac;
+}
+
 .hljs-number,
-.hljs-literal { color: #c4b5fd; }
-.hljs-comment { color: #6b7280; font-style: italic; }
-.hljs-built_in { color: #67e8f9; }
+.hljs-literal {
+  color: #c4b5fd;
+}
+
+.hljs-comment {
+  color: #6b7280;
+  font-style: italic;
+}
+
+.hljs-built_in {
+  color: #67e8f9;
+}
+
 .hljs-function .hljs-title,
-.hljs-title.function_ { color: #fbbf24; }
-.hljs-variable { color: #f0f0f5; }
+.hljs-title.function_ {
+  color: #fbbf24;
+}
+
+.hljs-variable {
+  color: #f0f0f5;
+}
+
 .hljs-type,
-.hljs-class .hljs-title { color: #67e8f9; }
-.hljs-meta { color: #a78bfa; }
-.hljs-symbol { color: #f472b6; }
+.hljs-class .hljs-title {
+  color: #67e8f9;
+}
+
+.hljs-meta {
+  color: #a78bfa;
+}
+
+.hljs-symbol {
+  color: #f472b6;
+}
 
 /* ===== RESPONSIVE ===== */
+
+/* Tablets and small desktops */
 @media (max-width: 768px) {
   :root {
     --nav-height: 60px;
@@ -413,5 +484,98 @@ img {
   .markdown-content pre {
     padding: var(--space-md);
     font-size: 0.8rem;
+    margin-left: calc(-1 * var(--space-md));
+    margin-right: calc(-1 * var(--space-md));
+    border-radius: 0;
+  }
+
+  .markdown-content table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .markdown-content th,
+  .markdown-content td {
+    padding: 8px 12px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .markdown-content blockquote {
+    padding: var(--space-sm) var(--space-md);
+  }
+
+  .btn {
+    padding: 10px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+/* Modern phones (6.2" - 6.8" screens: ~390px - 430px) */
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-sm);
+  }
+
+  .section-title {
+    font-size: 1.3rem;
+    margin-bottom: var(--space-lg);
+  }
+
+  .markdown-content {
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+
+  .markdown-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .markdown-content h2 {
+    font-size: 1.25rem;
+  }
+
+  .markdown-content h3 {
+    font-size: 1.1rem;
+  }
+
+  .markdown-content pre code {
+    font-size: 0.78rem;
+  }
+
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.82rem;
+    min-height: 44px;
+    /* Touch target minimum */
+  }
+
+  .tag {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    min-height: 32px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .card {
+    padding: var(--space-lg);
+  }
+}
+
+/* Small phones */
+@media (max-width: 360px) {
+  .container {
+    padding: 0 12px;
+  }
+
+  .section-title {
+    font-size: 1.15rem;
+  }
+
+  .btn {
+    padding: 10px 14px;
+    font-size: 0.78rem;
   }
 }

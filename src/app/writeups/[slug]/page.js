@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
+import { markdownComponents } from '@/components/MarkdownComponents';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -102,6 +103,7 @@ export default async function WriteupDetailPage({ params }) {
                     remarkPlugins={[remarkGfm]}
                     rehypePlugins={[rehypeHighlight]}
                     components={{
+                        ...markdownComponents,
                         h2: ({ children, ...props }) => {
                             const text = typeof children === 'string' ? children : String(children);
                             const id = text

@@ -4,6 +4,7 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList } from '@/lib/content';
+import { markdownComponents } from '@/components/MarkdownComponents';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -78,6 +79,7 @@ export default async function ProjectDetailPage({ params }) {
                 <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     rehypePlugins={[rehypeHighlight]}
+                    components={markdownComponents}
                 >
                     {project.content}
                 </ReactMarkdown>

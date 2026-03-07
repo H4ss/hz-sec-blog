@@ -7,6 +7,7 @@ import styles from './Navbar.module.css';
 
 const navLinks = [
     { href: '/', label: 'Home' },
+    { href: '/myself', label: 'Myself' },
     { href: '/portfolio', label: 'Portfolio' },
     { href: '/blog', label: 'Blog' },
     { href: '/writeups', label: 'Write-ups' },

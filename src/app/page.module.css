@@ -142,6 +142,22 @@
     font-size: 0.9rem;
   }
 
+  .heroDesc {
+    font-size: 0.95rem;
+    padding: 0 var(--space-md);
+  }
+
+  .heroCta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .heroCta .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
   .grid,
   .postGrid {
     grid-template-columns: 1fr;
@@ -153,5 +169,44 @@
 
   .statNumber {
     font-size: 1.5rem;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    min-height: calc(100vh - var(--nav-height));
+    padding: var(--space-xl) var(--space-sm);
+  }
+
+  .heroTitle {
+    font-size: 2.5rem;
+    letter-spacing: 3px;
+  }
+
+  .heroSub {
+    font-size: 0.8rem;
+  }
+
+  .heroDesc {
+    font-size: 0.9rem;
+  }
+
+  .stats {
+    gap: var(--space-lg);
+    flex-wrap: wrap;
+  }
+
+  .statNumber {
+    font-size: 1.3rem;
+  }
+
+  .statLabel {
+    font-size: 0.7rem;
   }
 }

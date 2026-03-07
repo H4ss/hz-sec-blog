@@ -2,7 +2,10 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
-const contentDirectory = path.join(process.cwd(), 'content');
+// ─── CHANGE THIS TO SWITCH CONTENT DIRECTORIES ───
+// Use 'content' for your real posts, 'content-test' for sample/demo data
+const CONTENT_DIR = 'content-test';
+const contentDirectory = path.join(process.cwd(), CONTENT_DIR);
 
 /**
  * Get all items from a content directory (blog, writeups, projects)

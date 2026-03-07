@@ -33,10 +33,10 @@ export default function ParticleBackground() {
                 },
                 links: {
                     color: '#dc2626',
-                    distance: 150,
+                    distance: 160,
                     enable: true,
-                    opacity: 0.12,
-                    width: 1,
+                    opacity: 0.2,
+                    width: 1.2,
                 },
                 move: {
                     enable: true,
@@ -51,23 +51,23 @@ export default function ParticleBackground() {
                 number: {
                     density: {
                         enable: true,
-                        area: 1200,
+                        area: 900,
                     },
-                    value: 60,
+                    value: 85,
                 },
                 opacity: {
-                    value: { min: 0.1, max: 0.4 },
+                    value: { min: 0.15, max: 0.5 },
                     animation: {
                         enable: true,
-                        speed: 0.5,
-                        minimumValue: 0.1,
+                        speed: 0.6,
+                        minimumValue: 0.15,
                     },
                 },
                 shape: {
                     type: 'circle',
                 },
                 size: {
-                    value: { min: 1, max: 3 },
+                    value: { min: 1, max: 3.5 },
                 },
             },
             interactivity: {
@@ -79,9 +79,9 @@ export default function ParticleBackground() {
                 },
                 modes: {
                     grab: {
-                        distance: 140,
+                        distance: 160,
                         links: {
-                            opacity: 0.25,
+                            opacity: 0.35,
                             color: '#ef4444',
                         },
                     },

@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
+import { markdownComponents } from '@/components/MarkdownComponents';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -61,6 +62,7 @@ export default async function BlogPostPage({ params }) {
                 <ReactMarkdown
                     remarkPlugins={[remarkGfm]}
                     rehypePlugins={[rehypeHighlight]}
+                    components={markdownComponents}
                 >
                     {post.content}
                 </ReactMarkdown>

@@ -26,15 +26,14 @@ export default function Home() {
         </p>
         <div className={styles.heroCta}>
           <Link href="/writeups" className="btn btn-primary">
-            <span className={styles.terminalPrefix}>{'>'}</span>
             Read Write-ups
           </Link>
           <Link href="/portfolio" className="btn btn-outline">
             View Projects
           </Link>
-          <a href="/cv.pdf" download className="btn btn-outline">
-            ↓ Download CV
-          </a>
+          <Link href="/myself" className="btn btn-outline">
+            About Me
+          </Link>
         </div>
 
         <div className={styles.stats}>
@@ -54,55 +53,61 @@ export default function Home() {
       </section>
 
       {/* Featured Projects */}
-      <section className={`${styles.section} container`}>
-        <div className={styles.sectionHeader}>
-          <h2 className="section-title">
-            <span className="accent">~/</span>projects
-          </h2>
-          <Link href="/portfolio" className={styles.viewAll}>
-            View all
-          </Link>
-        </div>
-        <div className={styles.grid}>
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </div>
-      </section>
+      {projects.length > 0 && (
+        <section className={`${styles.section} container`}>
+          <div className={styles.sectionHeader}>
+            <h2 className="section-title">
+              <span className="accent">~/</span>projects
+            </h2>
+            <Link href="/portfolio" className={styles.viewAll}>
+              View all
+            </Link>
+          </div>
+          <div className={styles.grid}>
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Latest Blog Posts */}
-      <section className={`${styles.section} container`}>
-        <div className={styles.sectionHeader}>
-          <h2 className="section-title">
-            <span className="accent">~/</span>blog
-          </h2>
-          <Link href="/blog" className={styles.viewAll}>
-            View all
-          </Link>
-        </div>
-        <div className={styles.postGrid}>
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} type="blog" />
-          ))}
-        </div>
-      </section>
+      {posts.length > 0 && (
+        <section className={`${styles.section} container`}>
+          <div className={styles.sectionHeader}>
+            <h2 className="section-title">
+              <span className="accent">~/</span>blog
+            </h2>
+            <Link href="/blog" className={styles.viewAll}>
+              View all
+            </Link>
+          </div>
+          <div className={styles.postGrid}>
+            {posts.map((post) => (
+              <PostCard key={post.slug} post={post} type="blog" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Latest Write-ups */}
-      <section className={`${styles.section} container`}>
-        <div className={styles.sectionHeader}>
-          <h2 className="section-title">
-            <span className="accent">~/</span>writeups
-          </h2>
-          <Link href="/writeups" className={styles.viewAll}>
-            View all
-          </Link>
-        </div>
-        <div className={styles.postGrid}>
-          {writeups.map((post) => (
-            <PostCard key={post.slug} post={post} type="writeup" />
-          ))}
-        </div>
-      </section>
+      {writeups.length > 0 && (
+        <section className={`${styles.section} container`}>
+          <div className={styles.sectionHeader}>
+            <h2 className="section-title">
+              <span className="accent">~/</span>writeups
+            </h2>
+            <Link href="/writeups" className={styles.viewAll}>
+              View all
+            </Link>
+          </div>
+          <div className={styles.postGrid}>
+            {writeups.map((post) => (
+              <PostCard key={post.slug} post={post} type="writeup" />
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }
