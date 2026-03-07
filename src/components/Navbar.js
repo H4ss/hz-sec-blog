@@ -3,19 +3,23 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useLanguage } from '@/lib/LanguageContext';
 import styles from './Navbar.module.css';
 
-const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/myself', label: 'Myself' },
-    { href: '/portfolio', label: 'Portfolio' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/writeups', label: 'Write-ups' },
-];
+const localeLabels = { en: 'EN', fr: 'FR', it: 'IT' };
 
 export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const pathname = usePathname();
+    const { t, locale, setLocale, SUPPORTED_LOCALES } = useLanguage();
+
+    const navLinks = [
+        { href: '/', label: t('nav.home') },
+        { href: '/myself', label: t('nav.myself') },
+        { href: '/portfolio', label: t('nav.portfolio') },
+        { href: '/blog', label: t('nav.blog') },
+        { href: '/writeups', label: t('nav.writeups') },
+    ];
 
     return (
         <nav className={styles.nav}>
@@ -42,8 +46,22 @@ export default function Navbar() {
                             <polyline points="7 10 12 15 17 10" />
                             <line x1="12" y1="15" x2="12" y2="3" />
                         </svg>
-                        Download CV
+                        {t('nav.downloadCv')}
                     </a>
+
+                    {/* Language switcher (inside mobile menu too) */}
+                    <div className={styles.langSwitcher}>
+                        {SUPPORTED_LOCALES.map((loc) => (
+                            <button
+                                key={loc}
+                                className={`${styles.langBtn} ${locale === loc ? styles.langActive : ''}`}
+                                onClick={() => setLocale(loc)}
+                                aria-label={`Switch to ${localeLabels[loc]}`}
+                            >
+                                {localeLabels[loc]}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 <button

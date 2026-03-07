@@ -6,6 +6,7 @@ import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
 import { markdownComponents } from '@/components/MarkdownComponents';
+import { BackLink, ReadingTimeLabel, TocTitle } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -51,13 +52,11 @@ export default async function WriteupDetailPage({ params }) {
 
     return (
         <article className={styles.article}>
-            <Link href="/writeups" className={styles.backLink}>
-                ← Back to Write-ups
-            </Link>
+            <BackLink type="writeups" />
 
             <div className={styles.meta}>
                 <time className={styles.date}>{writeup.date}</time>
-                <span className={styles.readTime}>{readingTime}</span>
+                <span className={styles.readTime}><ReadingTimeLabel minutes={readingTime.split(' ')[0]} /></span>
             </div>
 
             <h1 className={styles.title}>{writeup.title}</h1>
@@ -87,7 +86,7 @@ export default async function WriteupDetailPage({ params }) {
 
             {headings.length > 0 && (
                 <div className={styles.toc}>
-                    <h3 className={styles.tocTitle}>Table of Contents</h3>
+                    <h3 className={styles.tocTitle}><TocTitle /></h3>
                     <ul className={styles.tocList}>
                         {headings.map((h) => (
                             <li key={h.id}>

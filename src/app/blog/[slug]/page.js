@@ -6,6 +6,7 @@ import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
 import { markdownComponents } from '@/components/MarkdownComponents';
+import { BackLink, ReadingTimeLabel } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -35,13 +36,11 @@ export default async function BlogPostPage({ params }) {
 
     return (
         <article className={styles.article}>
-            <Link href="/blog" className={styles.backLink}>
-                ← Back to Blog
-            </Link>
+            <BackLink type="blog" />
 
             <div className={styles.meta}>
                 <time className={styles.date}>{post.date}</time>
-                <span className={styles.readTime}>{readingTime}</span>
+                <span className={styles.readTime}><ReadingTimeLabel minutes={readingTime.split(' ')[0]} /></span>
             </div>
 
             <h1 className={styles.title}>{post.title}</h1>

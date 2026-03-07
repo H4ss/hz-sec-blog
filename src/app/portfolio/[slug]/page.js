@@ -5,6 +5,7 @@ import remarkGfm from 'remark-gfm';
 import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList } from '@/lib/content';
 import { markdownComponents } from '@/components/MarkdownComponents';
+import { BackLink } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -32,9 +33,7 @@ export default async function ProjectDetailPage({ params }) {
 
     return (
         <article className={styles.article}>
-            <Link href="/portfolio" className={styles.backLink}>
-                ← Back to Portfolio
-            </Link>
+            <BackLink type="portfolio" />
 
             <h1 className={styles.title}>{project.title}</h1>
 

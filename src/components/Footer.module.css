@@ -11,8 +11,15 @@
     padding: 0 var(--space-xl);
 }
 
-.brand {
+.topRow {
+    display: flex;
+    gap: var(--space-3xl);
     margin-bottom: var(--space-2xl);
+    align-items: flex-start;
+}
+
+.brand {
+    min-width: 180px;
 }
 
 .logo {
@@ -31,7 +38,6 @@
 .linksGroup {
     display: flex;
     gap: var(--space-3xl);
-    margin-bottom: var(--space-2xl);
 }
 
 .column {
@@ -60,6 +66,58 @@
     color: var(--text-primary);
 }
 
+/* Rotating Quote Section */
+.quoteSection {
+    margin-left: auto;
+    max-width: 340px;
+    min-width: 260px;
+}
+
+.quoteTerminal {
+    font-family: var(--font-code);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    padding: var(--space-lg);
+    background: var(--bg-primary);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    position: relative;
+    overflow: hidden;
+}
+
+.quotePrompt {
+    color: var(--text-accent);
+    font-weight: 600;
+}
+
+.quoteCmd {
+    color: var(--accent-glow);
+}
+
+.quoteText {
+    color: var(--text-secondary);
+    margin-top: var(--space-sm);
+    font-style: italic;
+    min-height: 3.2em;
+    transition: opacity 0.4s ease;
+}
+
+.quoteSource {
+    color: var(--text-tertiary);
+    font-size: 0.7rem;
+    margin-top: var(--space-xs);
+    transition: opacity 0.4s ease;
+}
+
+.fadeIn {
+    opacity: 1;
+}
+
+.fadeOut {
+    opacity: 0;
+}
+
+/* Bottom bar */
 .bottom {
     border-top: 1px solid var(--border-subtle);
     padding-top: var(--space-lg);
@@ -78,10 +136,20 @@
     font-size: 0.75rem;
 }
 
+/* Responsive */
 @media (max-width: 768px) {
+    .topRow {
+        flex-direction: column;
+        gap: var(--space-xl);
+    }
+
     .linksGroup {
         flex-direction: column;
         gap: var(--space-xl);
+    }
+
+    .quoteSection {
+        display: none;
     }
 
     .bottom {
