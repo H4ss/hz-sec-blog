@@ -370,6 +370,14 @@ img {
   box-shadow: var(--shadow-glow);
 }
 
+.md-inline-img {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+}
+
 .md-figure-caption {
   margin-top: var(--space-sm);
   font-family: var(--font-mono);

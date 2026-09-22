@@ -1,11 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
-import { markdownComponents } from '@/components/MarkdownComponents';
+import MarkdownContent from '@/components/MarkdownContent';
 import { BackLink, ReadingTimeLabel } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
@@ -57,15 +54,9 @@ export default async function BlogPostPage({ params }) {
                 </div>
             )}
 
-            <div className={`${styles.content} markdown-content`}>
-                <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
-                    components={markdownComponents}
-                >
-                    {post.content}
-                </ReactMarkdown>
-            </div>
+            <MarkdownContent className={`${styles.content} markdown-content`}>
+                {post.content}
+            </MarkdownContent>
         </article>
     );
 }

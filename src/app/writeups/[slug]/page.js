@@ -1,11 +1,8 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
-import { markdownComponents } from '@/components/MarkdownComponents';
+import MarkdownContent from '@/components/MarkdownContent';
 import { BackLink, ReadingTimeLabel, TocTitle } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
@@ -97,25 +94,9 @@ export default async function WriteupDetailPage({ params }) {
                 </div>
             )}
 
-            <div className={`${styles.content} markdown-content`}>
-                <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
-                    components={{
-                        ...markdownComponents,
-                        h2: ({ children, ...props }) => {
-                            const text = typeof children === 'string' ? children : String(children);
-                            const id = text
-                                .toLowerCase()
-                                .replace(/[^a-z0-9\s-]/g, '')
-                                .replace(/\s+/g, '-');
-                            return <h2 id={id} {...props}>{children}</h2>;
-                        },
-                    }}
-                >
-                    {writeup.content}
-                </ReactMarkdown>
-            </div>
+            <MarkdownContent className={`${styles.content} markdown-content`} headingIds>
+                {writeup.content}
+            </MarkdownContent>
         </article>
     );
 }

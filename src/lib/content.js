@@ -1,17 +1,28 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { resolveContentDir } from './contentConfig';
 
-// ─── CHANGE THIS TO SWITCH CONTENT DIRECTORIES ───
-// Use 'content' for your real posts, 'content-test' for sample/demo data
-const CONTENT_DIR = 'content-test';
-const contentDirectory = path.join(process.cwd(), CONTENT_DIR);
+// Where the markdown lives is decided in src/lib/contentConfig.js:
+// ./content as soon as it contains a .md file, ./content-test otherwise,
+// and the CONTENT_DIR env var wins over both.
+
+const isProduction = process.env.NODE_ENV === 'production';
+
+function contentRoot() {
+  return resolveContentDir().dir;
+}
+
+/** Drafts are visible while developing, hidden from the built site. */
+function isVisible(data) {
+  return !(isProduction && data.draft === true);
+}
 
 /**
  * Get all items from a content directory (blog, writeups, projects)
  */
 export function getContentList(type) {
-  const dir = path.join(contentDirectory, type);
+  const dir = path.join(contentRoot(), type);
 
   if (!fs.existsSync(dir)) {
     return [];
@@ -19,17 +30,19 @@ export function getContentList(type) {
 
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.md'));
 
-  const items = files.map((filename) => {
-    const slug = filename.replace(/\.md$/, '');
-    const filePath = path.join(dir, filename);
-    const fileContents = fs.readFileSync(filePath, 'utf8');
-    const { data } = matter(fileContents);
+  const items = files
+    .map((filename) => {
+      const slug = filename.replace(/\.md$/, '');
+      const filePath = path.join(dir, filename);
+      const fileContents = fs.readFileSync(filePath, 'utf8');
+      const { data } = matter(fileContents);
 
-    return {
-      slug,
-      ...data,
-    };
-  });
+      return {
+        slug,
+        ...data,
+      };
+    })
+    .filter(isVisible);
 
   // Sort by date descending
   return items.sort((a, b) => {
@@ -42,7 +55,7 @@ export function getContentList(type) {
  * Get a single content item by slug
  */
 export function getContentBySlug(type, slug) {
-  const filePath = path.join(contentDirectory, type, `${slug}.md`);
+  const filePath = path.join(contentRoot(), type, `${slug}.md`);
 
   if (!fs.existsSync(filePath)) {
     return null;
@@ -50,6 +63,10 @@ export function getContentBySlug(type, slug) {
 
   const fileContents = fs.readFileSync(filePath, 'utf8');
   const { data, content } = matter(fileContents);
+
+  if (!isVisible(data)) {
+    return null;
+  }
 
   return {
     slug,

@@ -1,10 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import ReactMarkdown from 'react-markdown';
-import remarkGfm from 'remark-gfm';
-import rehypeHighlight from 'rehype-highlight';
 import { getContentBySlug, getContentList } from '@/lib/content';
-import { markdownComponents } from '@/components/MarkdownComponents';
+import MarkdownContent from '@/components/MarkdownContent';
 import { BackLink } from '@/components/ArticleTranslations';
 import styles from '../../article.module.css';
 
@@ -74,15 +71,9 @@ export default async function ProjectDetailPage({ params }) {
                 </div>
             )}
 
-            <div className={`${styles.content} markdown-content`}>
-                <ReactMarkdown
-                    remarkPlugins={[remarkGfm]}
-                    rehypePlugins={[rehypeHighlight]}
-                    components={markdownComponents}
-                >
-                    {project.content}
-                </ReactMarkdown>
-            </div>
+            <MarkdownContent className={`${styles.content} markdown-content`}>
+                {project.content}
+            </MarkdownContent>
         </article>
     );
 }
