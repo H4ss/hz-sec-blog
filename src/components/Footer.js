@@ -39,7 +39,6 @@ export default function Footer() {
                             <Link href="/" className={styles.link}>{t('nav.home')}</Link>
                             <Link href="/portfolio" className={styles.link}>{t('nav.portfolio')}</Link>
                             <Link href="/blog" className={styles.link}>{t('nav.blog')}</Link>
-                            <Link href="/writeups" className={styles.link}>{t('nav.writeups')}</Link>
                         </div>
 
                         <div className={styles.column}>

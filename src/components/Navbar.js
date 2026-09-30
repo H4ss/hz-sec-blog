@@ -18,7 +18,6 @@ export default function Navbar() {
         { href: '/myself', label: t('nav.myself') },
         { href: '/portfolio', label: t('nav.portfolio') },
         { href: '/blog', label: t('nav.blog') },
-        { href: '/writeups', label: t('nav.writeups') },
     ];
 
     return (

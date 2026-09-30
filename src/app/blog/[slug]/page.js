@@ -3,7 +3,8 @@ import Link from 'next/link';
 import { getContentBySlug, getContentList, getReadingTime } from '@/lib/content';
 import Tag from '@/components/Tag';
 import MarkdownContent from '@/components/MarkdownContent';
-import { BackLink, ReadingTimeLabel } from '@/components/ArticleTranslations';
+import { BackLink, ReadingTimeLabel, TocTitle } from '@/components/ArticleTranslations';
+import { extractHeadings } from '@/lib/headings';
 import styles from '../../article.module.css';
 
 export async function generateStaticParams() {
@@ -30,9 +31,11 @@ export default async function BlogPostPage({ params }) {
     }
 
     const readingTime = getReadingTime(post.content);
+    const headings = extractHeadings(post.content);
 
     return (
-        <article className={styles.article}>
+        <div className={styles.blogLayout}>
+        <article className={`${styles.article} ${styles.glass}`}>
             <BackLink type="blog" />
 
             <div className={styles.meta}>
@@ -54,9 +57,21 @@ export default async function BlogPostPage({ params }) {
                 </div>
             )}
 
-            <MarkdownContent className={`${styles.content} markdown-content`}>
+            <MarkdownContent className={`${styles.content} markdown-content`} headingIds>
                 {post.content}
             </MarkdownContent>
         </article>
+
+        {headings.length > 0 && (
+            <aside className={styles.sideToc}>
+                <h3 className={styles.tocTitle}><TocTitle /></h3>
+                <ul className={styles.tocList}>
+                    {headings.map((h) => (
+                        <li key={h.id}><a href={`#${h.id}`}>{h.text}</a></li>
+                    ))}
+                </ul>
+            </aside>
+        )}
+        </div>
     );
 }

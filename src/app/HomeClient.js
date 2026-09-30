@@ -23,8 +23,8 @@ export default function HomeClient({ posts, projects, writeups }) {
                     {t('hero.desc')}
                 </p>
                 <div className={styles.heroCta}>
-                    <Link href="/writeups" className="btn btn-primary">
-                        {t('hero.readWriteups')}
+                    <Link href="/blog" className="btn btn-primary">
+                        {t('nav.blog')}
                     </Link>
                     <Link href="/portfolio" className="btn btn-outline">
                         {t('hero.viewProjects')}
@@ -38,10 +38,6 @@ export default function HomeClient({ posts, projects, writeups }) {
                     <div className={styles.stat}>
                         <span className={styles.statNumber}>{projects.length}+</span>
                         <span className={styles.statLabel}>{t('hero.projects')}</span>
-                    </div>
-                    <div className={styles.stat}>
-                        <span className={styles.statNumber}>{writeups.length}+</span>
-                        <span className={styles.statLabel}>{t('hero.writeups')}</span>
                     </div>
                     <div className={styles.stat}>
                         <span className={styles.statNumber}>{posts.length}+</span>
